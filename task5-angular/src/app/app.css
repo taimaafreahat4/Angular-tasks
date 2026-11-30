@@ -1,0 +1,8 @@
+nav {
+  display: flex;
+  gap: 20px;
+}
+.active {
+  background-color: yellow;
+  border-radius: 5px;
+}

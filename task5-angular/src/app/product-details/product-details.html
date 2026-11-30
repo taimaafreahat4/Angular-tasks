@@ -1,0 +1,24 @@
+<h1>Product Details</h1>
+
+@if (product) {
+
+  <h2>{{product.name}}</h2>
+  <p>Price: {{product.price}} JD</p>
+  <p>Category: {{product.category}}</p>
+  <p>Discount: {{product.discount}}%</p>
+
+  @if (product.isAvailable) {
+    <p>Available</p>
+  }
+  @else {
+    <p>Out of Stock</p>
+  }
+
+}
+@else {
+  <p>Product Not Found</p>
+}
+
+<button routerLink="/products">
+  Back to Products
+</button>
