@@ -6,7 +6,8 @@
   <p>Price: {{product.price}} JD</p>
   <p>Category: {{product.category}}</p>
   <p>Discount: {{product.discount}}%</p>
-
+<img [src]="product.image" width="150">
+<p>Description: {{product.description}}</p>
   @if (product.isAvailable) {
     <p>Available</p>
   }

@@ -17,6 +17,10 @@
 <button [routerLink]="['/products', product.id]">
   View Details
 </button>
+
+<button (click)="deleteProduct(product.id)">
+  Delete
+</button>
       @if (product.isAvailable) {
         <p>Available</p>
       }

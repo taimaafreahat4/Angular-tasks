@@ -5,13 +5,16 @@ import { Categories } from './categories/categories';
 import { Products } from './products/products';
 import { ProductDetails } from './product-details/product-details';
 import { NotFound } from './not-found/not-found';
+import { AddProduct } from './add-product/add-product';
 const routes: Routes = [
-  {path: '', component: Home},
+  { path: '', component: Home },
   { path: 'home', component: Home },
-  { path: 'categories', component: Categories },  {path: 'products', component: Products},
-  {path: 'products/:id', component: ProductDetails},
-{ path: '**', component: NotFound }];
-
+  { path: 'products', component: Products },
+  { path: 'categories', component: Categories },
+  { path: 'products/:id', component: ProductDetails },
+  { path: 'add-product', component: AddProduct },
+  { path: '**', component: NotFound }
+];
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
   exports: [RouterModule]

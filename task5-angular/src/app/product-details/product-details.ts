@@ -1,5 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { ProductService } from '../services/product';
+import { Product } from '../Models/product';
+
 @Component({
   selector: 'app-product-details',
   standalone: false,
@@ -15,9 +18,10 @@ export class ProductDetails {
   {id: 3, name: 'mouse', price: 444, category: 'Electronics', isAvailable: true, discount: 10},
   {id: 4, name: 'keyboard', price: 333, category: 'Electronics', isAvailable: true, discount: 13}
 ];
+service = inject(ProductService);
 constructor(private route:ActivatedRoute){
   this.id=Number(this.route.snapshot.paramMap.get('id'));
-  this.product=this.products.find(x=>x.id===this.id);
-
+  //this.product = this.products.find(x => x.id === this.id);
+this.product = this.service.getProductById(this.id);
 }
 }

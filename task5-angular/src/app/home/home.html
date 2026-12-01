@@ -1,7 +1,23 @@
-<p>home works!</p>
-<p>Welcome to Electrosshop</p>
-<button routerLink="/products">
-    view products
-</button>
+<h2>Featured Products</h2>
+<p>
+  {{total}} Total Products |
+  {{available}} Available Products
+</p>
+<div class="cards">
 
-<button routerLink="/categories">view categoriew</button>
+  @for (product of featuredproducts; track product.id) {
+
+    <div class="card">
+
+      <h3>{{product.name}}</h3>
+      <p>{{product.price}} JD</p>
+
+      <button [routerLink]="['/products', product.id]">
+        View Details
+      </button>
+
+    </div>
+
+  }
+
+</div>
