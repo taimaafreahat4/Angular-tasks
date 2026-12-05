@@ -1,0 +1,18 @@
+@if (product) {
+
+    <h1>{{ product.name | titlecase }}</h1>
+
+    <img [src]="product.image" width="200">
+
+    <p>{{ product.category | titlecase }}</p>
+
+    <p>description:        {{ product.description | slice:0:100 }}</p>
+
+    <p>price: {{ product.price | currency }}</p>
+
+    <p> Totalprice: {{  getFinalPrice() | currency }}</p>
+    <button [routerLink]="'/products'">Back to Products</button>
+}
+@else {
+    <p>Product Not Found</p>
+}

@@ -1,0 +1,14 @@
+<p>special-offers works!</p>
+@if( discountedProducts.length===0){
+    <p>No discounted products available.</p>}
+@for (product of discountedProducts|slice:0:5; track product.id) {
+    
+    <h1>{{ product.name | titlecase }}</h1>
+    <p>{{ product.discount | percent }}</p>
+    <img [src]="product.image" width="200"> 
+    <p>{{ product.category | titlecase }}</p>
+    <p>description:{{ product.description | slice:0:100 }}</p>
+    <p>price: {{ getFinalPrice(product) | currency:'JOD' }}</p>
+
+
+}

@@ -1,0 +1,29 @@
+<p>categories works!</p>
+@for(category of categories;track category;let i = $index){
+    <h2>{{ category | titlecase }}</h2>
+    <p>Number of Products: {{ numberofproducts[i] }}</p>
+    <button (click)="selectCategory(category)"
+    [ngClass]="{'selected': selectedCategory === category}">
+    {{ category | titlecase }}</button>
+
+}
+@switch(selectedCategory){
+    @case ('Electronics'){
+        <p [ngStyle]="{color:'green'}">Explore our latest electronic devices.</p>
+    }
+    @case ('Clothing'){
+        <p>Discover the latest fashion trends.</p>
+    }
+    @case ('Home Appliances'){
+        <p [ngStyle]="{color:'blue'}">Upgrade your home with our appliances.</p>
+    }
+    @default {
+        <p [ngStyle]="{color: 'red'}">Please select a category to see more details.</p>    }
+}
+<h2>Selected Products</h2>
+@for(product of filteredProducts;track product.id){
+    <p>{{ product.name }} - ${{ product.price }}</p>}
+
+@if( selectedCategory !=="" && filteredProducts.length === 0){
+    <p>No products found for the selected category.</p>
+}

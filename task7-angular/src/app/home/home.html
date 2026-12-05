@@ -1,0 +1,80 @@
+<section class="welcome">
+
+    <h1>{{ 'welcome to electroshop' | titlecase }}</h1>
+
+    <p>Discover the latest technology and amazing products.</p>
+
+    <button routerLink="/products">Explore Products</button>
+
+</section>
+
+
+<h2>Featured Products</h2>
+
+<div class="featured-products">
+
+    @for (product of products | slice:0:4; track product.id) {
+
+        <div class="product-card">
+
+            <img [src]="product.image"
+                 [alt]="product.name"
+                 width="200">
+
+            <h2>{{ product.name }}</h2>
+
+            <p>{{ product.price | currency:'JOD' }}</p>
+
+            <p>{{ product.description }}</p>
+
+            <p class="discount">
+                Discount: {{ product.discount | percent }}
+            </p>
+
+            @if (product.isAvailable) {
+                <p class="available">Available</p>
+            }
+            @else {
+                <p class="out-of-stock">Out of Stock</p>
+            }
+
+            @if (product.discount > 0) {
+                <p class="offer">Special Offer</p>
+            }
+            @else {
+                <p>No Discount</p>
+            }
+
+            <button [routerLink]="['/products', product.id]">
+                View Details
+            </button>
+
+        </div>
+    }
+
+</div>
+
+
+<h2>Shopping Statistics</h2>
+
+<div class="statistics">
+
+    <p>
+        Total Products
+        <br>
+        {{ getTotalProducts() }}
+    </p>
+
+    <p>
+        Available Products
+        <br>
+        {{ getAvailableProducts() }}
+    </p>
+
+    <p>
+        Discounted Products
+        <br>
+        {{ getDiscountProduct() }}
+    </p>
+
+</div>

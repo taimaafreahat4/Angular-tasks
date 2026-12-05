@@ -1,0 +1,9 @@
+<h1>My Store</h1>
+<nav>
+<a routerLink="/" routerLinkActive="active"
+   [routerLinkActiveOptions]="{ exact: true }">Home</a>
+   <a routerLink="/products" routerLinkActive="active">Products</a> 
+ <a routerLink="/categories" routerLinkActive="active">Categories</a>
+  <a routerLink="/special-offers" routerLinkActive="active">Special Offers</a>
+</nav>
+<router-outlet></router-outlet>
